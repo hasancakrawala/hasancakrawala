@@ -4,7 +4,7 @@ import { WORK_ITEMS } from "@/data/work";
 
 export function WorkListPage() {
   return (
-    <SectionShell padding="pt-28 md:pt-36 pb-24 md:pb-32">
+    <SectionShell padding="pt-12 md:pt-16 pb-8 md:pb-12">
       <div className="reveal">
         <Eyebrow>Selected work</Eyebrow>
         <h1 className="mt-4 font-display text-4xl md:text-6xl leading-[1.04] tracking-tight">

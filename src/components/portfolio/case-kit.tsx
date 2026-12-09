@@ -1,13 +1,11 @@
 import { useContext, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Eyebrow, SectionShell } from "./primitives";
-import { getRoleForCase } from "@/data/roles";
+import { getCaseParent } from "@/data/archive";
 import { CaseEmbedContext } from "./case-embed";
 
 /* -------- Back link, shown above the case's own CaseHeader. It leads to the
-   role page this case belongs to (src/data/roles.ts).
-   Embedded on the role page there is nowhere to go back to, so it only keeps
-   the case's top spacing, on the same background as the case section below. -------- */
+   page this case belongs to (src/data/archive.ts). -------- */
 export function BackToWork({
   slug,
   bg = "background",
@@ -16,7 +14,7 @@ export function BackToWork({
   bg?: "background" | "cream";
 }) {
   const embedded = useContext(CaseEmbedContext);
-  const role = getRoleForCase(slug);
+  const parent = getCaseParent(slug);
   if (embedded) {
     return (
       <div className={bg === "cream" ? "bg-cream" : "bg-background"}>
@@ -26,12 +24,12 @@ export function BackToWork({
   }
   return (
     <div className={bg === "cream" ? "bg-cream" : "bg-background"}>
-      <div className="pt-28 md:pt-36 px-6 md:px-10 mx-auto max-w-[1400px] flex items-center justify-between gap-4">
+      <div className="pt-12 md:pt-16 px-6 md:px-10 mx-auto max-w-[1400px] flex items-center justify-between gap-4">
         <Link
-          to={role?.path ?? "/work"}
+          to={parent?.path ?? "/work"}
           className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground hover:text-accent transition-colors"
         >
-          ← {role?.name ?? "All work"}
+          ← {parent?.name ?? "All work"}
         </Link>
       </div>
     </div>

@@ -1,6 +1,6 @@
 import { Eyebrow, SectionShell } from "../primitives";
 import { BackToWork, CaseHeader, Insight } from "../case-kit";
-import { getCaseNumber } from "@/data/roles";
+import { getCaseNumber } from "@/data/archive";
 
 const SLUG = "multi-brand-repositioning";
 

@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
+import { LangProvider } from "@/lib/i18n";
 
 function NotFoundComponent() {
   return (
@@ -67,11 +68,10 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
-// Defaults for every page; role and case routes override title/description.
-const DEFAULT_TITLE =
-  "Muhammad Hasan Fikri — Full Stack Digital Marketing | Tracking & Conversion Specialist";
+// Defaults for every page; page and case routes override title/description.
+const DEFAULT_TITLE = "Muhammad Hasan Fikri — Brand, Performance & Tracking";
 const DEFAULT_DESCRIPTION =
-  "Full stack digital marketer: GTM, GA4, Meta Pixel + Conversions API, dan Looker Studio, dari audit tracking sampai iklan yang belajar dari data yang benar.";
+  "Marketing that can be planned, measured and repeated. Freelance tracking and Meta Ads, or a full-time brand, GTM and full-stack marketing lead.";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
@@ -102,15 +102,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "preconnect", href: "https://api.fontshare.com" },
-      // Must match the families in styles.css (--font-display/sans/mono).
+      // Must match --font-display / --font-sans in styles.css.
       {
         rel: "stylesheet",
-        href: "https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap",
-      },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap",
       },
       { rel: "stylesheet", href: appCss },
     ],
@@ -155,7 +150,9 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <Outlet />
+      <LangProvider>
+        <Outlet />
+      </LangProvider>
     </QueryClientProvider>
   );
 }

@@ -1,6 +1,6 @@
 import { Eyebrow, SectionShell } from "../primitives";
 import { BackToWork, CaseHeader, BeforeAfter, MetricCard, Insight, Tags } from "../case-kit";
-import { getCaseNumber } from "@/data/roles";
+import { getCaseNumber } from "@/data/archive";
 
 const SLUG = "rawdee-glamping";
 

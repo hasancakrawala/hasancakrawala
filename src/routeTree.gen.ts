@@ -10,10 +10,13 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdsRouteImport } from './routes/ads'
 import { Route as BrandMarketingRouteImport } from './routes/brand-marketing'
 import { Route as CertificationsRouteImport } from './routes/certifications'
 import { Route as CroRouteImport } from './routes/cro'
+import { Route as LeaderRouteImport } from './routes/leader'
 import { Route as PaidSocialRouteImport } from './routes/paid-social'
+import { Route as TrackingRouteImport } from './routes/tracking'
 import { Route as TrackingAnalyticsRouteImport } from './routes/tracking-analytics'
 import { Route as WorkRouteImport } from './routes/work'
 import { Route as WorkIndexRouteImport } from './routes/work.index'
@@ -22,6 +25,11 @@ import { Route as WorkSlugRouteImport } from './routes/work.$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdsRoute = AdsRouteImport.update({
+  id: '/ads',
+  path: '/ads',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BrandMarketingRoute = BrandMarketingRouteImport.update({
@@ -39,9 +47,19 @@ const CroRoute = CroRouteImport.update({
   path: '/cro',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LeaderRoute = LeaderRouteImport.update({
+  id: '/leader',
+  path: '/leader',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PaidSocialRoute = PaidSocialRouteImport.update({
   id: '/paid-social',
   path: '/paid-social',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrackingRoute = TrackingRouteImport.update({
+  id: '/tracking',
+  path: '/tracking',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TrackingAnalyticsRoute = TrackingAnalyticsRouteImport.update({
@@ -67,10 +85,13 @@ const WorkSlugRoute = WorkSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ads': typeof AdsRoute
   '/brand-marketing': typeof BrandMarketingRoute
   '/certifications': typeof CertificationsRoute
   '/cro': typeof CroRoute
+  '/leader': typeof LeaderRoute
   '/paid-social': typeof PaidSocialRoute
+  '/tracking': typeof TrackingRoute
   '/tracking-analytics': typeof TrackingAnalyticsRoute
   '/work': typeof WorkRouteWithChildren
   '/work/$slug': typeof WorkSlugRoute
@@ -78,10 +99,13 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ads': typeof AdsRoute
   '/brand-marketing': typeof BrandMarketingRoute
   '/certifications': typeof CertificationsRoute
   '/cro': typeof CroRoute
+  '/leader': typeof LeaderRoute
   '/paid-social': typeof PaidSocialRoute
+  '/tracking': typeof TrackingRoute
   '/tracking-analytics': typeof TrackingAnalyticsRoute
   '/work/$slug': typeof WorkSlugRoute
   '/work': typeof WorkIndexRoute
@@ -89,10 +113,13 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ads': typeof AdsRoute
   '/brand-marketing': typeof BrandMarketingRoute
   '/certifications': typeof CertificationsRoute
   '/cro': typeof CroRoute
+  '/leader': typeof LeaderRoute
   '/paid-social': typeof PaidSocialRoute
+  '/tracking': typeof TrackingRoute
   '/tracking-analytics': typeof TrackingAnalyticsRoute
   '/work': typeof WorkRouteWithChildren
   '/work/$slug': typeof WorkSlugRoute
@@ -102,10 +129,13 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/ads'
     | '/brand-marketing'
     | '/certifications'
     | '/cro'
+    | '/leader'
     | '/paid-social'
+    | '/tracking'
     | '/tracking-analytics'
     | '/work'
     | '/work/$slug'
@@ -113,20 +143,26 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/ads'
     | '/brand-marketing'
     | '/certifications'
     | '/cro'
+    | '/leader'
     | '/paid-social'
+    | '/tracking'
     | '/tracking-analytics'
     | '/work/$slug'
     | '/work'
   id:
     | '__root__'
     | '/'
+    | '/ads'
     | '/brand-marketing'
     | '/certifications'
     | '/cro'
+    | '/leader'
     | '/paid-social'
+    | '/tracking'
     | '/tracking-analytics'
     | '/work'
     | '/work/$slug'
@@ -135,10 +171,13 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdsRoute: typeof AdsRoute
   BrandMarketingRoute: typeof BrandMarketingRoute
   CertificationsRoute: typeof CertificationsRoute
   CroRoute: typeof CroRoute
+  LeaderRoute: typeof LeaderRoute
   PaidSocialRoute: typeof PaidSocialRoute
+  TrackingRoute: typeof TrackingRoute
   TrackingAnalyticsRoute: typeof TrackingAnalyticsRoute
   WorkRoute: typeof WorkRouteWithChildren
 }
@@ -150,6 +189,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ads': {
+      id: '/ads'
+      path: '/ads'
+      fullPath: '/ads'
+      preLoaderRoute: typeof AdsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/brand-marketing': {
@@ -173,11 +219,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CroRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/leader': {
+      id: '/leader'
+      path: '/leader'
+      fullPath: '/leader'
+      preLoaderRoute: typeof LeaderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/paid-social': {
       id: '/paid-social'
       path: '/paid-social'
       fullPath: '/paid-social'
       preLoaderRoute: typeof PaidSocialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tracking': {
+      id: '/tracking'
+      path: '/tracking'
+      fullPath: '/tracking'
+      preLoaderRoute: typeof TrackingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tracking-analytics': {
@@ -225,10 +285,13 @@ const WorkRouteWithChildren = WorkRoute._addFileChildren(WorkRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdsRoute: AdsRoute,
   BrandMarketingRoute: BrandMarketingRoute,
   CertificationsRoute: CertificationsRoute,
   CroRoute: CroRoute,
+  LeaderRoute: LeaderRoute,
   PaidSocialRoute: PaidSocialRoute,
+  TrackingRoute: TrackingRoute,
   TrackingAnalyticsRoute: TrackingAnalyticsRoute,
   WorkRoute: WorkRouteWithChildren,
 }

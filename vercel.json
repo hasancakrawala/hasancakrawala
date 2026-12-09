@@ -4,5 +4,12 @@
   "installCommand": "npm install",
   "buildCommand": "npm run build",
   "outputDirectory": "dist/client",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/tracking-analytics", "destination": "/tracking", "permanent": true },
+    { "source": "/paid-social", "destination": "/ads", "permanent": true },
+    { "source": "/cro", "destination": "/ads", "permanent": true },
+    { "source": "/brand-marketing", "destination": "/leader", "permanent": true },
+    { "source": "/certifications", "destination": "/leader#certificates", "permanent": true }
+  ]
 }

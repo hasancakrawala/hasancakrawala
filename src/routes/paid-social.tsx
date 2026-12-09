@@ -1,11 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { RolePage, roleHead } from "@/components/portfolio/role-page";
+import { Redirect, redirectHead, type RedirectTarget } from "@/components/site/redirect";
+
+const TARGET: RedirectTarget = { to: "/ads" };
 
 export const Route = createFileRoute("/paid-social")({
-  head: () => roleHead("/paid-social"),
-  component: PaidSocialRoute,
+  head: () => redirectHead(TARGET),
+  component: () => <Redirect {...TARGET} />,
 });
-
-function PaidSocialRoute() {
-  return <RolePage path="/paid-social" />;
-}

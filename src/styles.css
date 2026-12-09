@@ -5,19 +5,50 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-display: "Satoshi", "Inter", ui-sans-serif, system-ui, sans-serif;
+  /* Headings: Space Grotesk. Body: Inter. Must match the font link in __root.tsx. */
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
   --radius-xl: 16px;
 
+  /* Site palette (docs/DESIGN-BRIEF.md §3). Use these names in components, not raw hex. */
+  --color-cobalt: #2448e0;
+  --color-cobalt-dark: #1b36ad;
+  --color-cobalt-soft: #eef1fd;
+  --color-lime: #c9f25b;
+  --color-ink: #0e1116;
+  --color-ink-2: #1f2430;
+  --color-text-2: #2b3038;
+  --color-dim: #6b717c;
+  --color-line: #dcdfe6;
+  --color-line-2: #e6e8ee;
+  --color-gray-bg: #f5f6f9;
+  --color-paper: #f5f3ee;
+  --color-on-dark: #c9cdd6;
+  --color-on-dark-dim: #8e95a1;
+  --color-on-cobalt: #dce3ff;
+  --color-on-cobalt-dim: #c3cefa;
+  --color-periwinkle: #8fa6ff;
+
+  /* Status labels on case cards. Text shades are a touch darker than the brief's
+     #1E7D52 / #B85A17 so 11px labels pass WCAG AA (4.5:1) on their tints. */
+  --color-tag-client-bg: #e3f2ea;
+  --color-tag-client: #196b46;
+  --color-tag-qa-bg: #fbe9dc;
+  --color-tag-qa: #9a4a12;
+  --color-tag-own-bg: #e6ebfc;
+  --color-tag-own: #1b36ad;
+  --color-scope-bg: #fbf3ec;
+  --color-scope-text: #4a3a2c;
+
+  /* Legacy names used by the /work archive and shadcn ui, remapped to the new palette. */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-cream: var(--cream);
-  --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
@@ -46,32 +77,31 @@
 }
 
 :root {
-  --background: oklch(0.972 0.012 85); /* #FAF8F4 */
-  --cream: oklch(0.939 0.018 80); /* #F0EBE2 */
-  --dark: oklch(0.165 0.003 60); /* #131312 */
-  --foreground: oklch(0.18 0.005 50); /* #161513 ink */
-  --ink: oklch(0.18 0.005 50);
-  --muted: oklch(0.939 0.018 80);
-  --muted-foreground: oklch(0.49 0.012 60); /* #6E6962 */
-  --accent: oklch(0.585 0.158 42); /* warmer terracotta */
-  --accent-dark: oklch(0.45 0.15 38);
-  --accent-soft: oklch(0.93 0.028 42);
-  --accent-foreground: oklch(0.98 0.005 80);
-  --hairline: oklch(0.89 0.014 78); /* #E5DFD3 */
+  --background: #ffffff;
+  --cream: #f5f6f9;
+  --dark: #0e1116;
+  --foreground: #0e1116;
+  --muted: #f5f6f9;
+  --muted-foreground: #6b717c;
+  --accent: #2448e0;
+  --accent-dark: #1b36ad;
+  --accent-soft: #eef1fd;
+  --accent-foreground: #ffffff;
+  --hairline: #e6e8ee;
 
-  --card: oklch(1 0 0);
-  --card-foreground: var(--ink);
-  --popover: oklch(1 0 0);
-  --popover-foreground: var(--ink);
-  --primary: var(--ink);
-  --primary-foreground: oklch(0.98 0.005 80);
-  --secondary: var(--cream);
-  --secondary-foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: #0e1116;
+  --popover: #ffffff;
+  --popover-foreground: #0e1116;
+  --primary: #0e1116;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f6f9;
+  --secondary-foreground: #0e1116;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: var(--hairline);
-  --input: var(--hairline);
-  --ring: var(--accent);
+  --border: #e6e8ee;
+  --input: #dcdfe6;
+  --ring: #2448e0;
 
   --radius: 0.5rem;
 }
@@ -127,20 +157,26 @@
     color: white;
   }
 
-  /* Satoshi: premium tightening. Satoshi has no italic cut — neutralize italic
-     so utility .italic spans become weight/color emphasis instead of faux-oblique. */
   .font-display {
     font-family: var(--font-display);
     font-weight: 700;
-    letter-spacing: -0.025em;
-    font-feature-settings: "ss01", "ss02", "ss03";
+    letter-spacing: -0.02em;
   }
   h1,
   h2,
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.022em;
+    letter-spacing: -0.02em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-cobalt);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  /* Sticky header is ~70px (two rows on phones): keep anchor targets clear of it. */
+  [id] {
+    scroll-margin-top: 96px;
   }
   body {
     font-feature-settings: "cv11", "ss01";
@@ -174,7 +210,8 @@
   }
 }
 
-/* Outside @layer to win specificity vs Tailwind utilities */
+/* The archive pages used italic accent words in a serif; Space Grotesk has no
+   italic, so render them upright and let the accent colour carry the emphasis. */
 .font-display.italic,
 .font-display .italic,
 h1 .italic,
@@ -182,5 +219,4 @@ h2 .italic,
 h3 .italic,
 h4 .italic {
   font-style: normal !important;
-  font-weight: 500;
 }

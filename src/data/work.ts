@@ -22,7 +22,7 @@ export interface WorkItem {
 
 // Newest / most measurable work first — this is the order of the /work archive.
 // Each entry needs a matching detail component in
-// src/components/portfolio/work-cases/ and a role in src/data/roles.ts.
+// src/components/portfolio/work-cases/ and a parent page in src/data/archive.ts.
 export const WORK_ITEMS: WorkItem[] = [
   {
     slug: "cro-landing-page",
