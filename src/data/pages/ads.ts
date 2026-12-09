@@ -134,8 +134,8 @@ export const ADS = {
         id: "Tabel campaign Meta Ads Manager setelah restruktur",
       },
       caption: {
-        en: "Proof · Meta Ads Manager after the restructure, Rawdee Glamping, 9 Oct 2026",
-        id: "Bukti · Meta Ads Manager setelah restruktur, Rawdee Glamping, 9 Okt 2026",
+        en: "Proof · Meta Ads Manager after the restructure, Rawdee Glamping, 9 Oct 2026 · amounts blurred",
+        id: "Bukti · Meta Ads Manager setelah restruktur, Rawdee Glamping, 9 Okt 2026 · nominal di-blur",
       },
     },
   ] satisfies Proof[],

@@ -227,6 +227,7 @@ Isi dan urutan sama dengan desktop. Perubahan:
 
 - **Foto hero:** foto cutout kemeja putih belum ada di repo. Sementara masih memakai `src/assets/hasan-profile.webp` (kemeja kotak). Ganti di `src/data/site-images.ts`.
 - **Bukti dedup di `/tracking`:** screenshot Test Events "Deduplicated" 16 Nov 2026 (Tanah Ciapus) belum ada. Sementara memakai Deduplication keys Events Manager Rawdee, 8 Okt 2026, dengan caption sesuai sumber aslinya.
+- **Screenshot Ads Manager (A1):** kolom bernilai Rupiah (cost per result, budget, amount spent, CPM, CPC) di-blur atas permintaan user.
 - **Gambar LP The Little Joy Box:** memakai screenshot versi HP (1 Des 2026).
 - **DOCX CV:** belum tersedia. Tombol ↓ DOCX hanya muncul kalau `docx` diisi di `src/data/site.ts`.
 - **Warna teks label status** sedikit digelapkan (`#196B46`, `#9A4A12`) supaya label 11px lolos kontras WCAG AA.
